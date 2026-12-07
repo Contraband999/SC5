@@ -398,6 +398,14 @@ button.small{margin-top:0;padding:7px 14px;font-size:.8rem}
 </div>
 <ul class="devlist" id="opDeletedList" style="display:none"></ul>
 </div>
+<div class="devsync" id="opPetSection">
+<p class="devnote" style="margin-bottom:6px"><b>🐾 Petted Puro</b> — everyone who petted Puro.</p>
+<p class="devnote" id="opPetCount" style="margin-bottom:6px">Total Pets: loading…</p>
+<div class="devactions" style="margin-bottom:8px">
+<button class="ghost" id="opPetRefresh">↻ Refresh</button>
+</div>
+<ul class="devlist" id="opPetList"></ul>
+</div>
 <div class="devactions">
 <button class="ghost" id="opClear">Clear log</button>
 <button class="ghost" id="opClose">Close</button>
@@ -1045,6 +1053,7 @@ document.getElementById('opUnlock').addEventListener('click',function(){
     renderOperatorLog();
     refreshOpControls();
     refreshOpTrapGenStatus();refreshOpTrapLinksStatus();loadOpTrapList();
+    loadOpPets();
   }else{
     opCodeInput.classList.remove('shake');void opCodeInput.offsetWidth;opCodeInput.classList.add('shake');
     opCodeInput.value='';
@@ -1293,6 +1302,33 @@ function loadDeletedData(){
     }).join('');
   });
 }
+// ── Petted Puro (operator) ──
+function loadOpPets(){
+  var list=document.getElementById('opPetList');
+  var countEl=document.getElementById('opPetCount');
+  if(!list)return;
+  list.innerHTML='<li>Loading…</li>';
+  fetch(FIREBASE_BASE+'_global/puroPets.json').then(function(r){return r.json()}).then(function(d){
+    if(!d){list.innerHTML='<li style="color:#888">No pets yet :(</li>';countEl.textContent='Total Pets: 0';return;}
+    var entries=Object.keys(d).map(function(k){return d[k]});
+    countEl.textContent='Total Pets: '+entries.length;
+    entries.sort(function(a,b){return(b.ts||0)-(a.ts||0)});
+    var shown=entries.slice(0,50);
+    list.innerHTML=shown.map(function(e){
+      var t=e.ts?new Date(e.ts).toLocaleString():'?';
+      var ua=e.ua||'Unknown device';
+      var msg=e.msg||'';
+      return '<li style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07)">'
+        +'<div style="font-size:.78rem;color:#ff9ea6;font-weight:600">'+esc(msg)+'</div>'
+        +'<div style="font-size:.7rem;color:#888;margin-top:2px">'+esc(t)+'</div>'
+        +'<div style="font-size:.65rem;color:#555;margin-top:1px">'+esc(ua)+'</div>'
+        +'</li>';
+    }).join('');
+    if(entries.length>50)list.innerHTML+='<li style="color:#666;font-size:.7rem;padding:6px 0">…and '+(entries.length-50)+' more</li>';
+  }).catch(function(){list.innerHTML='<li style="color:#ff6b6b">Failed to load pet data</li>';});
+}
+document.getElementById('opPetRefresh').addEventListener('click',loadOpPets);
+
 devCodeInput.addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('devUnlock').click()});
 document.getElementById('devClear').addEventListener('click',function(){
   if(!confirm('This deletes ALL saved scans for every device on this sync code, not just this one. Continue?'))return;
