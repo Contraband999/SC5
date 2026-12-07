@@ -917,13 +917,37 @@ document.getElementById('devToggleLog').addEventListener('click',function(){
     });
   });
 });
-// Pet puro button (dev panel version)
+// Pet puro button
 (function(){
+  var FIREBASE_PETS=FIREBASE_BASE+'_global/puroPets.json';
+  var puroMsgs=[
+    '⸝⸝>  ̫ <⸝⸝  *purrs happily*',
+    '<3 <3 <3 Puro loves you!',
+    ':3 *wags tail*',
+    '(⸝⸝๑﹏๑⸝⸝) so gentle...',
+    '♡˖꒰ᵕ༚ᵕ⑅꒱ *nuzzles*',
+    '>w< that tickles!',
+    '(ᵔ◡ᵔ) *happy goo noises*',
+    '<33 *melts into a puddle*',
+    ':3c hehe~',
+    '⸝⸝> ᴗ <⸝⸝ again!! pet me again!!',
+    '(⸝⸝ᵕᴗᵕ⸝⸝) *tail wagging intensifies*',
+    '♡ *dark latex wiggles* ♡',
+    'ʕ •ᴥ• ʔ Puro is pleased',
+    '<3 you found the secret button! :3',
+    '(๑˃ᴗ˂)ﻭ *bounces around*',
+    '⸝⸝> ω <⸝⸝ best human ever!',
+    ':3 :3 :3 *purring overload*',
+    '(⸝⸝˃ ᵕ ˂⸝⸝) *leans into pets*',
+    '♡ dark latex is warm today ♡',
+    '>w< *happy squeaks*',
+  ];
   var btn=document.getElementById('devPetPuro');
   var canvas=document.getElementById('petPuroCanvas');
   var pinkColors=['#ff0000','#cc0000','#ff2222','#e00000','#ff4444','#b00000','#ff1a1a','#dd0000'];
   var hearts=['❤️','❤️','❤️','💗','❤️'];
   var petCount=0;
+  var lastMsgIdx=-1;
   btn.addEventListener('click',function(){
     petCount++;
     btn.classList.remove('shiver');
@@ -957,67 +981,13 @@ document.getElementById('devToggleLog').addEventListener('click',function(){
         }
       })();
     }
-    var labels=['🐾 pet puro','🐾 puro likes it','🐾 again!','🐾 hehe','🐾 puro is happy','🐾 so soft','🐾 puro purrs'];
-    btn.textContent=labels[Math.min(petCount-1,labels.length-1)];
-    if(petCount>=labels.length)petCount=Math.max(petCount,labels.length);
-  });
-})();
-
-/* ── FLOATING PET PURO BUTTON ── */
-(function(){
-  var FIREBASE_PETS=FIREBASE_BASE+'_global/puroPets.json';
-  var msgs=[
-    '⸝⸝>  ̫ <⸝⸝  *purrs happily*',
-    '<3 <3 <3 Puro loves you!',
-    ':3 *wags tail*',
-    '(⸝⸝๑﹏๑⸝⸝) so gentle...',
-    '♡˖꒰ᵕ༚ᵕ⑅꒱ *nuzzles*',
-    '>w< that tickles!',
-    '(ᵔ◡ᵔ) *happy goo noises*',
-    '<33 *melts into a puddle*',
-    ':3c hehe~',
-    '⸝⸝> ᴗ <⸝⸝ again!! pet me again!!',
-    '(⸝⸝ᵕᴗᵕ⸝⸝) *tail wagging intensifies*',
-    '♡ *dark latex wiggles* ♡',
-    'ʕ •ᴥ• ʔ Puro is pleased',
-    '<3 you found the secret button! :3',
-    '(๑˃ᴗ˂)ﻭ *bounces around*',
-    '⸝⸝> ω <⸝⸝ best human ever!',
-    ':3 :3 :3 *purring overload*',
-    '(⸝⸝˃ ᵕ ˂⸝⸝) *leans into pets*',
-    '♡ dark latex is warm today ♡',
-    '>w< *happy squeaks*',
-  ];
-  var lastIdx=-1;
-  var sty=document.createElement('style');
-  sty.textContent='\
-#petPuroFloat{position:fixed;top:12px;right:14px;z-index:999;\
-  background:linear-gradient(135deg,#8b0000,#b3000f);color:#fff;border:1.5px solid rgba(255,80,80,.35);\
-  border-radius:20px;padding:5px 14px;font:600 .72rem system-ui,sans-serif;\
-  cursor:pointer;box-shadow:0 0 12px rgba(179,0,15,.35),0 2px 6px rgba(0,0,0,.4);\
-  transition:all .2s ease;letter-spacing:.04em;user-select:none;-webkit-user-select:none;\
-  display:flex;align-items:center;gap:5px;white-space:nowrap;\
-  animation:puroPulseF 2.5s ease-in-out infinite}\
-#petPuroFloat:active{transform:scale(.93)}\
-@keyframes puroPulseF{0%,100%{box-shadow:0 0 12px rgba(179,0,15,.35),0 2px 6px rgba(0,0,0,.4)}\
-  50%{box-shadow:0 0 18px rgba(179,0,15,.55),0 2px 10px rgba(0,0,0,.4)}}\
-#puroFloatToast{position:fixed;top:48px;right:14px;z-index:1000;\
-  background:rgba(30,5,8,.95);color:#ff9ea6;border:1px solid rgba(179,0,15,.5);\
-  border-radius:10px;padding:8px 16px;font:600 .8rem system-ui,sans-serif;\
-  pointer-events:none;opacity:0;transition:opacity .3s ease,transform .3s ease;\
-  transform:translateY(-8px);\
-  box-shadow:0 0 18px rgba(179,0,15,.3);text-align:center;max-width:75vw;white-space:nowrap}\
-#puroFloatToast.show{opacity:1;transform:translateY(0)}';
-  document.head.appendChild(sty);
-  var btn=document.createElement('button');btn.id='petPuroFloat';btn.innerHTML='🐾 Pet Puro';document.body.appendChild(btn);
-  var toast=document.createElement('div');toast.id='puroFloatToast';document.body.appendChild(toast);
-  var timer=null;
-  btn.addEventListener('click',function(){
-    var idx;do{idx=Math.floor(Math.random()*msgs.length)}while(idx===lastIdx&&msgs.length>1);lastIdx=idx;
-    toast.textContent=msgs[idx];toast.classList.add('show');
-    if(timer)clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},2200);
+    // Pick a random message
+    var idx;do{idx=Math.floor(Math.random()*puroMsgs.length)}while(idx===lastMsgIdx&&puroMsgs.length>1);lastMsgIdx=idx;
+    var msg=puroMsgs[idx];
+    btn.textContent='🐾 '+msg;
+    // Log to Firebase
     fetch(FIREBASE_PETS,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({msg:msgs[idx],ts:Date.now(),ua:navigator.userAgent.slice(0,80)})
+      body:JSON.stringify({msg:msg,ts:Date.now(),ua:navigator.userAgent.slice(0,80)})
     }).catch(function(){});
   });
 })();
