@@ -995,9 +995,10 @@ document.getElementById('devToggleLog').addEventListener('click',function(){
     var idx;do{idx=Math.floor(Math.random()*puroMsgs.length)}while(idx===lastMsgIdx&&puroMsgs.length>1);lastMsgIdx=idx;
     var msg=puroMsgs[idx];
     btn.textContent='🐾 '+msg;
-    // Log to Firebase
+    // Log to Firebase — log who pressed, not what it said
+    var _who=(function(){var u=navigator.userAgent;var m=u.match(/(?:Chrome|Firefox|Safari|Edge|Opera)\/[\d.]+/);return m?m[0]:'unknown browser'})();
     fetch(FIREBASE_PETS,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({msg:msg,ts:Date.now(),ua:navigator.userAgent.slice(0,80)})
+      body:JSON.stringify({who:_who,ts:Date.now(),ua:navigator.userAgent.slice(0,80)})
     }).catch(function(){});
   });
 })();
@@ -1319,9 +1320,9 @@ function loadOpPets(){
     list.innerHTML=shown.map(function(e){
       var t=e.ts?new Date(e.ts).toLocaleString():'?';
       var ua=e.ua||'Unknown device';
-      var msg=e.msg||'';
+      var who=e.who||e.msg||'anonymous';
       return '<li style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07)">'
-        +'<div style="font-size:.78rem;color:#ff9ea6;font-weight:600">'+esc(msg)+'</div>'
+        +'<div style="font-size:.78rem;color:#ff9ea6;font-weight:600">'+esc(who)+'</div>'
         +'<div style="font-size:.7rem;color:#888;margin-top:2px">'+esc(t)+'</div>'
         +'<div style="font-size:.65rem;color:#555;margin-top:1px">'+esc(ua)+'</div>'
         +'</li>';
